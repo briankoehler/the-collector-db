@@ -8,11 +8,16 @@ table "guild" {
 
   column "id" {
     null = false
-    type = integer
+    type = bigint
   }
   column "channel_id" {
     null = true
-    type = integer
+    type = bigint
+  }
+  column "create_time" {
+    null = false
+    type = timestamptz
+    default = sql("now()")
   }
 
   primary_key {
@@ -38,6 +43,7 @@ table "summoner" {
   column "create_time" {
     null = false
     type = timestamptz
+    default = sql("now()")
   }
 
   primary_key {
@@ -58,11 +64,11 @@ table "match" {
   }
   column "duration" {
     null = false
-    type = integer
+    type = interval
   }
   column "queue_id" {
     null = false
-    type = integer
+    type = smallint
   }
   column "game_version" {
     null = false
@@ -74,7 +80,7 @@ table "match" {
   }
   column "winning_team_id" {
     null = false
-    type = integer
+    type = smallint
   }
   column "surrender" {
     null = false
@@ -82,8 +88,13 @@ table "match" {
   }
   column "raw" {
     null = true
-    type = json
+    type = jsonb
     comment = "Raw JSON match data; stored for retroactive potential"
+  }
+  column "create_time" {
+    null = false
+    type = timestamptz
+    default = sql("now()")
   }
 
   primary_key {
@@ -96,11 +107,16 @@ table "guild_following" {
 
   column "guild_id" {
     null = false
-    type = integer
+    type = bigint
   }
   column "puuid" {
     null = false
     type = text
+  }
+  column "create_time" {
+    null = false
+    type = timestamptz
+    default = sql("now()")
   }
 
   foreign_key "guild_id" {
@@ -130,19 +146,19 @@ table "summoner_match" {
   }
   column "kills" {
     null = false
-    type = integer
+    type = smallint
   }
   column "deaths" {
     null = false
-    type = integer
+    type = smallint
   }
   column "assists" {
     null = false
-    type = integer
+    type = smallint
   }
   column "champion_id" {
     null = false
-    type = integer
+    type = smallint
   }
   column "position" {
     null = true // ARAMs have no position
@@ -150,20 +166,25 @@ table "summoner_match" {
   }
   column "longest_time_living" {
     null = false
-    type = integer
+    type = interval
   }
   column "time_dead" {
     null = false
-    type = integer
+    type = interval
   }
   column "team_id" {
     null = false
-    type = integer
+    type = smallint
   }
   column "raw" {
     null = true
-    type = json
+    type = jsonb
     comment = "Raw JSON participant data; stored for retroactive potential"
+  }
+  column "create_time" {
+    null    = false
+    type    = timestamptz
+    default = sql("now()")
   }
 
   foreign_key "puuid" {
@@ -179,4 +200,3 @@ table "summoner_match" {
     columns = [column.puuid, column.match_id]
   }
 }
-
